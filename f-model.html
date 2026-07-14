@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>创业公司财务模型知识库｜Financial Model Dictionary</title>
+<style>
+:root {
+  --ink:#172033;
+  --muted:#667085;
+  --line:#E6EAF0;
+  --soft:#F5F7FB;
+  --soft2:#EEF3FF;
+  --blue:#2F6BFF;
+  --navy:#172A46;
+  --green:#137A63;
+  --amber:#9B6500;
+  --card:#FFFFFF;
+  --shadow:0 12px 32px rgba(23,42,70,.08);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  color:var(--ink);
+  background:#F7F9FC;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+}
+button,input { font:inherit; }
+.topbar {
+  position:sticky; top:0; z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner {
+  max-width:1500px; margin:auto; padding:16px 24px;
+  display:flex; align-items:center; gap:18px;
+}
+.brand { min-width:280px; }
+.brand strong { display:block; font-size:19px; color:var(--navy); letter-spacing:.2px; }
+.brand span { font-size:12px; color:var(--muted); }
+.search-wrap { flex:1; position:relative; }
+.search-wrap input {
+  width:100%; height:46px; border:1px solid #D7DEEA; border-radius:14px;
+  padding:0 48px 0 42px; outline:none; background:#FBFCFE;
+  transition:.2s;
+}
+.search-wrap input:focus {
+  border-color:var(--blue); background:#fff; box-shadow:0 0 0 4px rgba(47,107,255,.1);
+}
+.search-icon { position:absolute; left:15px; top:12px; color:#8892A5; }
+.clear-btn {
+  position:absolute; right:10px; top:8px; width:30px; height:30px;
+  border:0; border-radius:8px; color:#667085; background:transparent; cursor:pointer;
+}
+.clear-btn:hover { background:#EEF2F7; }
+.header-btn {
+  border:1px solid #D7DEEA; background:#fff; color:var(--navy);
+  padding:10px 14px; border-radius:11px; cursor:pointer; white-space:nowrap;
+}
+.header-btn:hover { border-color:var(--blue); color:var(--blue); }
+
+.hero {
+  background:
+    radial-gradient(circle at 82% 14%, rgba(47,107,255,.16), transparent 28%),
+    linear-gradient(135deg,#14243D,#1B355B 70%,#244C86);
+  color:#fff;
+}
+.hero-inner { max-width:1500px; margin:auto; padding:52px 24px 46px; }
+.eyebrow {
+  display:inline-flex; padding:7px 11px; border:1px solid rgba(255,255,255,.24);
+  border-radius:999px; font-size:12px; background:rgba(255,255,255,.08);
+}
+.hero h1 { font-size:38px; line-height:1.2; margin:18px 0 12px; letter-spacing:-.5px; }
+.hero p { max-width:850px; color:rgba(255,255,255,.78); line-height:1.8; margin:0; }
+.hero-stats { display:flex; gap:12px; margin-top:26px; flex-wrap:wrap; }
+.stat {
+  min-width:150px; padding:14px 17px; border-radius:14px;
+  background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.13);
+}
+.stat b { display:block; font-size:24px; }
+.stat span { color:rgba(255,255,255,.7); font-size:12px; }
+
+.workflow {
+  max-width:1500px; margin:-20px auto 0; padding:0 24px; position:relative; z-index:4;
+}
+.workflow-card {
+  background:#fff; border:1px solid var(--line); box-shadow:var(--shadow);
+  border-radius:18px; padding:18px; display:grid; grid-template-columns:repeat(4,1fr); gap:12px;
+}
+.step {
+  padding:14px; border-radius:13px; background:var(--soft);
+  display:flex; gap:12px; align-items:flex-start;
+}
+.step-num {
+  flex:0 0 28px; width:28px; height:28px; display:grid; place-items:center;
+  background:var(--navy); color:#fff; border-radius:9px; font-size:12px; font-weight:700;
+}
+.step b { display:block; font-size:13px; margin-bottom:4px; }
+.step span { color:var(--muted); font-size:12px; line-height:1.55; }
+
+.layout {
+  max-width:1500px; margin:24px auto 60px; padding:0 24px;
+  display:grid; grid-template-columns:280px minmax(0,1fr); gap:22px; align-items:start;
+}
+.sidebar {
+  position:sticky; top:89px; background:#fff; border:1px solid var(--line);
+  border-radius:17px; padding:16px; box-shadow:0 8px 24px rgba(23,42,70,.04);
+}
+.side-title { font-size:12px; color:var(--muted); margin:4px 8px 10px; text-transform:uppercase; letter-spacing:1px; }
+.category-btn {
+  width:100%; border:0; background:transparent; color:#344054; cursor:pointer;
+  border-radius:10px; padding:10px 11px; display:flex; justify-content:space-between;
+  text-align:left; margin:2px 0;
+}
+.category-btn:hover { background:var(--soft); }
+.category-btn.active { background:var(--soft2); color:var(--blue); font-weight:700; }
+.count {
+  min-width:25px; padding:2px 7px; border-radius:999px; background:#EEF1F6;
+  color:#667085; font-size:11px; text-align:center;
+}
+.category-btn.active .count { background:#DCE6FF; color:var(--blue); }
+.company-filter { display:flex; flex-wrap:wrap; gap:7px; margin:0 7px; }
+.chip {
+  border:1px solid #D9E0EA; background:#fff; color:#475467;
+  border-radius:999px; padding:7px 10px; font-size:12px; cursor:pointer;
+}
+.chip.active { background:var(--navy); border-color:var(--navy); color:#fff; }
+.side-note {
+  margin-top:16px; padding:13px; background:#FFF8E8; color:#6D4B00;
+  border-radius:12px; font-size:12px; line-height:1.65;
+}
+
+.content-head {
+  display:flex; justify-content:space-between; gap:20px; align-items:end; margin:4px 0 16px;
+}
+.content-head h2 { margin:0; font-size:23px; color:var(--navy); }
+.content-head p { margin:6px 0 0; color:var(--muted); font-size:13px; }
+.result-count { color:var(--muted); font-size:13px; white-space:nowrap; }
+
+.index-panel {
+  background:#fff; border:1px solid var(--line); border-radius:17px;
+  padding:18px; margin-bottom:18px;
+}
+.index-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.index-head b { color:var(--navy); }
+.index-head span { color:var(--muted); font-size:12px; }
+.index-grid { display:flex; gap:8px; flex-wrap:wrap; }
+.index-link {
+  border:1px solid #DDE3EC; background:#fff; padding:7px 10px; border-radius:9px;
+  font-size:12px; cursor:pointer; color:#475467;
+}
+.index-link:hover { border-color:var(--blue); color:var(--blue); background:#F5F8FF; }
+
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.term-card {
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:18px; cursor:pointer; transition:.18s; min-height:190px;
+}
+.term-card:hover {
+  transform:translateY(-2px); border-color:#C8D6FF; box-shadow:0 12px 28px rgba(23,42,70,.08);
+}
+.card-top { display:flex; justify-content:space-between; gap:12px; }
+.term-card h3 { margin:0; color:var(--navy); font-size:17px; line-height:1.3; }
+.term-card .zh { margin-top:4px; color:var(--blue); font-size:14px; font-weight:700; }
+.badge {
+  flex:0 0 auto; height:max-content; padding:5px 8px; border-radius:8px;
+  background:#F2F5F9; color:#5B6576; font-size:11px;
+}
+.definition {
+  color:#475467; line-height:1.7; font-size:13px; margin:14px 0;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.tags { display:flex; flex-wrap:wrap; gap:6px; }
+.tag {
+  padding:5px 8px; border-radius:999px; background:#F4F7FC;
+  color:#667085; font-size:10px;
+}
+.card-link { margin-top:14px; color:var(--blue); font-size:12px; font-weight:700; }
+.empty {
+  display:none; padding:60px 20px; text-align:center; background:#fff;
+  border:1px dashed #CCD4E0; border-radius:16px; color:var(--muted);
+}
+
+.modal-backdrop {
+  position:fixed; inset:0; z-index:100; background:rgba(10,18,32,.52);
+  display:none; align-items:stretch; justify-content:flex-end;
+}
+.modal-backdrop.open { display:flex; }
+.drawer {
+  width:min(720px,100%); height:100%; overflow:auto; background:#fff;
+  box-shadow:-20px 0 50px rgba(0,0,0,.16); animation:slide .22s ease-out;
+}
+@keyframes slide { from { transform:translateX(30px); opacity:.4; } to { transform:none; opacity:1; } }
+.drawer-head {
+  position:sticky; top:0; z-index:2; padding:20px 24px; background:#fff;
+  border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:16px;
+}
+.drawer-head h2 { margin:0; color:var(--navy); font-size:23px; }
+.drawer-head .sub { color:var(--blue); font-weight:700; margin-top:5px; }
+.close {
+  flex:0 0 38px; width:38px; height:38px; border:0; border-radius:11px;
+  background:#F1F4F8; cursor:pointer; font-size:20px; color:#475467;
+}
+.drawer-body { padding:24px; }
+.meta-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+.meta {
+  padding:7px 10px; border-radius:9px; background:#F3F6FA;
+  color:#475467; font-size:12px;
+}
+.detail-section {
+  margin:0 0 16px; padding:18px; border:1px solid var(--line);
+  border-radius:14px; background:#fff;
+}
+.detail-section h4 { margin:0 0 9px; font-size:13px; color:var(--navy); }
+.detail-section p { margin:0; color:#475467; font-size:13px; line-height:1.8; }
+.detail-section.example { background:#F2F6FF; border-color:#D7E2FF; }
+.detail-section.warning { background:#FFF7F4; border-color:#FFDCD0; }
+.detail-section.tip { background:#F0FAF6; border-color:#CDEBDF; }
+.formula {
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:#172A46; color:#F7FAFF; padding:13px 15px; border-radius:11px;
+  line-height:1.7; font-size:12px; overflow:auto;
+}
+.quick-actions { display:flex; gap:9px; margin-top:18px; }
+.action {
+  border:1px solid #D7DEEA; background:#fff; padding:9px 12px;
+  border-radius:10px; cursor:pointer; color:#344054;
+}
+.action.primary { background:var(--blue); color:#fff; border-color:var(--blue); }
+
+.footer {
+  border-top:1px solid var(--line); background:#fff; color:var(--muted);
+  text-align:center; padding:26px; font-size:12px;
+}
+mark { background:#FFF0A8; color:inherit; padding:0 2px; border-radius:3px; }
+
+@media (max-width:1050px) {
+  .layout { grid-template-columns:1fr; }
+  .sidebar { position:relative; top:auto; }
+  .workflow-card { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:720px) {
+  .topbar-inner { padding:12px 14px; flex-wrap:wrap; }
+  .brand { min-width:0; width:100%; }
+  .header-btn { display:none; }
+  .hero-inner { padding:38px 16px; }
+  .hero h1 { font-size:29px; }
+  .workflow { padding:0 14px; }
+  .workflow-card { grid-template-columns:1fr; }
+  .layout { padding:0 14px; }
+  .grid { grid-template-columns:1fr; }
+  .content-head { align-items:flex-start; flex-direction:column; }
+}
+@media print {
+  .topbar,.sidebar,.workflow,.header-btn,.modal-backdrop { display:none!important; }
+  .hero { background:#fff; color:#000; }
+  .hero p { color:#444; }
+  .layout { display:block; margin:0; max-width:none; }
+  .term-card { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <strong>Startup Finance Dictionary</strong>
+      <span>创业公司财务模型知识库</span>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" placeholder="搜索英文、中文、缩写或概念，例如：CAC、库存、融资前估值…" autocomplete="off">
+      <button class="clear-btn" id="clearSearch" title="清空">×</button>
+    </div>
+    <button class="header-btn" onclick="window.print()">打印 / 导出 PDF</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Financial Modeling · Student Knowledge Base</span>
+    <h1>思铺-MVP 创业公司财务模型  知识库</h1>
+    <p>
+      这是一套面向学生创业团队的可检索财务模型字典。每个字段均包含通俗解释、填写方法、
+      真实案例、公式影响、常见错误和小知识，帮助团队把数字从“拍脑袋”变成有依据的商业假设。
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><b>92</b><span>个核心字段与术语</span></div>
+      <div class="stat"><b>8</b><span>大知识分类</span></div>
+      <div class="stat"><b>4</b><span>种公司类型适配</span></div>
+      <div class="stat"><b>Offline</b><span>无需联网即可使用</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="workflow">
+  <div class="workflow-card">
+    <div class="step"><span class="step-num">1</span><div><b>先选公司类型</b><span>明确收入来自产品、订阅、平台抽佣还是混合模式。</span></div></div>
+    <div class="step"><span class="step-num">2</span><div><b>填写 Base 情景</b><span>先建立最可能发生、证据最充分的一组假设。</span></div></div>
+    <div class="step"><span class="step-num">3</span><div><b>补充乐观与保守情景</b><span>验证增长、成本和融资延迟对现金的影响。</span></div></div>
+    <div class="step"><span class="step-num">4</span><div><b>检查单位经济与现金流</b><span>收入增长不等于健康增长，必须看毛利、CAC和Runway。</span></div></div>
+  </div>
+</div>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="side-title">知识分类</div>
+    <div id="categoryList"></div>
+    <div class="side-title" style="margin-top:18px">适用公司类型</div>
+    <div class="company-filter" id="companyFilters"></div>
+    <div class="side-note">
+      <b>填写原则</b><br>
+      每一个数字都应尽量有来源：历史数据、报价单、合同、用户测试、渠道数据或清晰计算逻辑。
+      没有数据时可以假设，但必须标记为假设。
+    </div>
+  </aside>
+
+  <section>
+    <div class="content-head">
+      <div>
+        <h2 id="sectionTitle">全部术语</h2>
+        <p id="sectionDescription">点击任意卡片查看详细解释与案例。</p>
+      </div>
+      <div class="result-count" id="resultCount"></div>
+    </div>
+
+    <div class="index-panel">
+      <div class="index-head">
+        <b>Index / 快速索引</b>
+        <span>按英文首字母快速跳转</span>
+      </div>
+      <div class="index-grid" id="indexGrid"></div>
+    </div>
+
+    <div class="grid" id="termGrid"></div>
+    <div class="empty" id="emptyState">
+      <h3>没有找到相关内容</h3>
+      <p>尝试输入更短的关键词，或切换分类与公司类型。</p>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="modal">
+  <article class="drawer" role="dialog" aria-modal="true">
+    <div class="drawer-head">
+      <div>
+        <h2 id="modalTerm"></h2>
+        <div class="sub" id="modalZh"></div>
+      </div>
+      <button class="close" id="closeModal" aria-label="关闭">×</button>
+    </div>
+    <div class="drawer-body" id="modalBody"></div>
+  </article>
+</div>
+
+<footer class="footer">
+  创业公司财务模型知识库 · 建议与财务模型中的 00_Input 表配合使用
+</footer>
+
+<script>
+const entries = [{"id": "company-type", "term": "Company Type", "zh": "公司类型", "category": "01 基础设置", "unit": "选项", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "用于告诉模型你的公司主要靠什么方式创造收入。不同类型会自动启用不同的收入、成本和用户模块。", "why": "公司类型决定后续需要填写哪些数据。例如纯消费品公司不需要填写App留存率，订阅App通常也不需要库存采购。", "how": "选择最接近未来12—24个月主要商业模式的类型，而不是只看公司名称。", "example": "卖智能水杯并提供会员App：选择“Hybrid Product + App / 混合模式”。", "impact": "会控制产品、订阅、平台交易和App用户模块是否启用。", "mistakes": "为了显得业务丰富而选择混合模式，但实际上没有清晰的第二收入来源。", "tip": "判断标准不是“有没有App”，而是App是否真的贡献收入、留存或核心服务价值。", "keywords": ["business model", "商业模式", "消费品", "subscription", "marketplace", "hybrid"]}, {"id": "scenario", "term": "Scenario", "zh": "当前情景", "category": "01 基础设置", "unit": "选项", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "模型当前采用的一组假设。通常包括Base基准、Upside乐观和Downside保守三种情景。", "why": "创业公司的未来具有不确定性，单一预测容易制造虚假的确定感。情景分析能帮助团队看到最好、最可能和最差情况下的现金需求。", "how": "先认真填写Base，再让Upside体现更强增长或更高效率，让Downside体现增长放缓、成本上升或融资推迟。", "example": "Base月增长8%，Upside月增长12%，Downside月增长4%。", "impact": "切换后会改变收入、成本、现金、融资缺口和估值稀释结果。", "mistakes": "乐观情景只提高收入，却不考虑为增长增加的营销、人员和服务器成本。", "tip": "Downside不是“故意写得很差”，而是用来模拟团队最需要提前准备的风险。", "keywords": ["base", "upside", "downside", "情景分析"]}, {"id": "model-start-date", "term": "Model Start Date", "zh": "模型起始月", "category": "01 基础设置", "unit": "日期", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "财务预测开始计算的第一个月份。", "why": "决定36个月模型中每一列对应的真实日期，也影响融资月份、招聘月份和采购月份的理解。", "how": "通常填写正式启动运营、获得种子资金或开始记录预算的月份，并使用该月1日。", "example": "项目预计2026年8月正式启动，则填写2026-08-01。", "impact": "只改变时间轴标签，不应直接改变业务假设。", "mistakes": "填写今天的日期而不是月初，导致月度报表显示不整齐。", "tip": "财务模型一般按月预测，因此日期最好统一为每月1日。", "keywords": ["start date", "起始日期", "时间轴"]}, {"id": "forecast-months", "term": "Forecast Months", "zh": "预测月数", "category": "01 基础设置", "unit": "月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "模型向未来预测的月份数量。", "why": "预测期太短看不到盈亏平衡和融资需求，太长则会增加不可靠假设。", "how": "早期创业公司一般使用24—36个月按月预测；本模型固定为36个月。", "example": "36表示从起始月开始连续预测3年。", "impact": "决定模型横向月份列数和长期累计结果。", "mistakes": "随意改成48但没有同步扩展公式和月份列。", "tip": "专业模型常采用“前36个月按月，第4—5年按年”的结构。", "keywords": ["forecast", "预测期", "36 months"]}, {"id": "currency", "term": "Currency", "zh": "币种", "category": "01 基础设置", "unit": "文本", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "模型中金额使用的主要货币单位。", "why": "统一币种可以避免收入、成本、融资和估值之间出现口径混乱。", "how": "选择团队真正用于经营决策和融资沟通的币种。跨境业务可先统一折算到一种主币种。", "example": "中国团队主要在国内经营，可填写CNY；美元融资模型可填写USD。", "impact": "主要影响展示口径；若模型未加入汇率模块，不会自动换算金额。", "mistakes": "收入用人民币、服务器成本用美元，却直接相加。", "tip": "币种统一不等于忽略汇率风险，跨境业务应额外记录汇率假设。", "keywords": ["CNY", "USD", "currency", "币种"]}, {"id": "tax-rate", "term": "Tax Rate", "zh": "企业所得税率", "category": "02 通用财务假设", "unit": "%", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "公司应税利润需要缴纳的企业所得税比例。", "why": "税率影响净利润和现金流。创业早期可能亏损而暂时不缴税，但模型仍需保留未来盈利后的税负。", "how": "根据公司注册地、企业类型和可享受的税收优惠填写，不确定时采用较保守的标准税率。", "example": "税前利润100万元，税率25%，理论所得税约25万元。", "impact": "所得税 = MAX(0，税前利润 × 税率)。", "mistakes": "把增值税、平台税费和企业所得税混为一项。", "tip": "企业所得税通常针对利润，而增值税更多与销售额和进项抵扣有关。", "keywords": ["income tax", "企业所得税", "税率"]}, {"id": "annual-salary-inflation", "term": "Annual Salary Inflation", "zh": "年度薪酬增长率", "category": "02 通用财务假设", "unit": "%/年", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "现有岗位平均薪酬每年预计上涨的比例。", "why": "即使人员数量不变，薪资也可能因调薪、晋升、竞争和通胀上升。", "how": "结合当地人才市场、团队职级和公司调薪政策填写。早期模型常用3%—10%。", "example": "月度综合成本30,000元，年度增长5%，第二年约31,500元。", "impact": "下一年度岗位成本 = 上一年度岗位成本 ×（1 + 年度薪酬增长率）。", "mistakes": "只考虑新增员工，不考虑现有团队的年度调薪。", "tip": "高增长科技公司的人才成本上涨速度可能高于普通通胀。", "keywords": ["salary", "工资增长", "薪酬"]}, {"id": "annual-opex-inflation", "term": "Annual Opex Inflation", "zh": "年度运营费用增长率", "category": "02 通用财务假设", "unit": "%/年", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "租金、软件、法务、差旅等固定运营费用每年的平均上涨比例。", "why": "帮助模型反映供应商涨价、团队扩张和通胀，而不是让三年费用保持不现实的固定值。", "how": "根据合同、历史报价和市场价格填写。通常为2%—8%。", "example": "办公室与软件每月共50,000元，增长4%，第二年约52,000元。", "impact": "下一年度固定费用 = 上年度费用 ×（1 + 年度运营费用增长率）。", "mistakes": "把与用户量直接变化的云成本也放入固定费用通胀。", "tip": "固定费用和变动费用应分开：云成本更适合按MAU计算。", "keywords": ["opex", "inflation", "运营费用", "通胀"]}, {"id": "opening-cash", "term": "Opening Cash", "zh": "期初现金", "category": "02 通用财务假设", "unit": "金额", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "模型开始月份，公司银行账户和可立即使用资金的总额。", "why": "决定公司一开始能承担多少研发、营销、库存和人员支出，是计算现金跑道的起点。", "how": "填写真实可动用现金，不包括尚未到账的投资意向、个人口头承诺或不能动用的保证金。", "example": "公司账户150万元，创始人已正式注资50万元，期初现金可填200万元。", "impact": "期末现金 = 期初现金 + 当月现金净变动。", "mistakes": "把未来融资金额提前算入期初现金。", "tip": "现金是创业公司最重要的生存指标之一，利润不等于现金。", "keywords": ["cash", "期初资金", "银行余额"]}, {"id": "minimum-cash-buffer", "term": "Minimum Cash Buffer", "zh": "最低现金安全线", "category": "02 通用财务假设", "unit": "金额", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "公司希望任何时候都至少保留的安全现金余额。", "why": "低于安全线时，公司可能无法按时发工资、采购或支付服务器费用，需要提前融资或削减支出。", "how": "可按3—6个月核心固定支出，或一笔不可中断的关键费用来设定。", "example": "每月核心固定支出约20万元，团队要求至少保留3个月，可设60万元。", "impact": "资金缺口 = MAX(0，最低现金安全线 − 预测期末现金)。", "mistakes": "直接设置为0，让模型看起来永远不缺钱。", "tip": "安全线不是闲置浪费，而是给融资延迟和突发风险预留时间。", "keywords": ["cash buffer", "安全现金", "资金缺口"]}, {"id": "a-r-collection-days", "term": "A/R Collection Days", "zh": "应收账款回款天数", "category": "02 通用财务假设", "unit": "天", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "公司确认收入后，平均需要多少天真正收到客户付款。", "why": "收入可能已经出现在利润表中，但现金尚未到账。回款越慢，营运资金压力越大。", "how": "根据合同账期、平台结算周期和历史回款记录填写，可按加权平均计算。", "example": "企业客户合同约定30天付款，则回款天数约30天；DTC即时支付可能接近0—3天。", "impact": "应收账款 ≈ 当月相关收入 × 回款天数 ÷ 30。", "mistakes": "把签约日期当作到账日期，忽略验收和开票流程。", "tip": "B2B业务增长越快，往往越需要关注应收账款占用。", "keywords": ["AR", "accounts receivable", "回款", "账期"]}, {"id": "supplier-payment-days", "term": "Supplier Payment Days", "zh": "供应商付款账期", "category": "02 通用财务假设", "unit": "天", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "公司采购商品或服务后，平均延后多少天向供应商付款。", "why": "较长账期可以暂时缓解现金压力，但也可能需要更强信用或更高采购价。", "how": "根据采购合同、平台协议和供应商谈判结果填写。", "example": "工厂允许30天后支付尾款，则付款账期可填30天。", "impact": "应付账款 ≈ 相关采购与成本 × 付款天数 ÷ 30。", "mistakes": "为了让现金流好看，填写供应商并未同意的超长账期。", "tip": "账期是融资的一种形式，但依赖真实商业信用。", "keywords": ["AP", "accounts payable", "供应商账期"]}, {"id": "prepaid-opex-percent", "term": "Prepaid Opex %", "zh": "预付运营费用比例", "category": "02 通用财务假设", "unit": "%", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "需要提前支付的运营费用占其他运营费用的比例。", "why": "年付软件、保险、房租押金等会先消耗现金，但会在未来逐步计入费用。", "how": "根据费用合同中需要年付、季付或预付的项目占比估算。", "example": "每月其他运营费用10万元，其中约5%对应预付款，则预付费用约5,000元。", "impact": "预付费用 ≈ 其他运营费用 × 预付比例。", "mistakes": "把所有月度费用都视为当月付款，忽略年付合同。", "tip": "预付会降低当期现金，但不一定立即降低当期利润。", "keywords": ["prepaid", "预付费用", "opex"]}, {"id": "accrued-payroll-days", "term": "Accrued Payroll Days", "zh": "应计薪酬天数", "category": "02 通用财务假设", "unit": "天", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "员工已经工作、公司已经产生工资费用，但尚未实际支付的平均天数。", "why": "用于计算应计未付薪酬，让资产负债表和现金流更符合真实发薪节奏。", "how": "根据公司工资结算周期填写。例如次月15日发上月工资，可近似使用15天。", "example": "月薪总额20万元，应计15天，应计未付薪酬约10万元。", "impact": "应计薪酬 ≈ 月度薪酬 × 应计天数 ÷ 30。", "mistakes": "把应计薪酬当成额外工资成本重复计算。", "tip": "应计费用是时间差，不代表公司少付了工资。", "keywords": ["accrued payroll", "应付职工薪酬", "发薪"]}, {"id": "fundraise-month", "term": "Fundraise Month", "zh": "融资发生月份", "category": "02 通用财务假设", "unit": "第几个月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "预测期内计划融资到账的月份序号。", "why": "融资时间直接影响公司是否会在资金到账前现金耗尽。", "how": "不要只按理想谈判进度填写，应考虑尽调、条款谈判、签约和资金到账的周期。", "example": "模型从2026年8月开始，Fundraise Month填18，表示预计第18个月到账。", "impact": "该月份会在融资现金流中加入融资金额。", "mistakes": "认为开始接触投资人就是融资已经发生。", "tip": "融资通常需要6个月甚至更久，应在现金只剩9—12个月时启动准备。", "keywords": ["fundraising timing", "融资月份", "runway"]}, {"id": "fundraise-amount", "term": "Fundraise Amount", "zh": "融资金额", "category": "02 通用财务假设", "unit": "金额", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "计划在本轮融资中获得的新增股权资金。", "why": "决定公司融资后的现金跑道、可执行计划和创始团队稀释比例。", "how": "从未来18—24个月的资金需求反推，并加入合理安全缓冲，而不是先拍一个整数。", "example": "未来18个月预计净现金消耗420万元，再留80万元缓冲，可计划融资500万元。", "impact": "融资后现金 = 融资前现金 + 融资金额。", "mistakes": "只根据“市场上别人融多少”确定金额，不看自己的资金使用计划。", "tip": "融资金额应与明确的里程碑绑定，例如产品量产、达到10万MAU或完成临床验证。", "keywords": ["fundraise", "融资额", "资金需求"]}, {"id": "pre-money-valuation", "term": "Pre-money Valuation", "zh": "融资前估值", "category": "02 通用财务假设", "unit": "金额", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "新资金进入公司之前，投资人和创始团队对公司股权价值的约定。", "why": "决定投资人用同样金额能够获得多少股份，也决定创始团队被稀释多少。", "how": "结合产品阶段、收入、增长、技术壁垒、可比公司和谈判条件填写。", "example": "融资前估值2,000万元，融资500万元，融资后估值2,500万元。", "impact": "新投资人持股 = 融资金额 ÷（融资前估值 + 融资金额）。", "mistakes": "把估值理解为公司账户里已经拥有的现金。", "tip": "估值是交易价格，不等于公司真实可立即变现的资产价值。", "keywords": ["valuation", "pre money", "融资前估值"]}, {"id": "product-asp", "term": "Product ASP", "zh": "产品平均售价", "category": "03 消费品与电商", "unit": "金额/件", "applies": ["消费品", "混合模式"], "definition": "产品实际成交价格的平均值，ASP即Average Selling Price。", "why": "比官网标价更能代表真实收入，因为实际成交会受到折扣、渠道和套餐影响。", "how": "用预计净销售额除以预计销售件数，或按各SKU销量进行加权平均。", "example": "A产品售价199元占60%，B产品售价399元占40%，ASP约279元。", "impact": "产品收入通常由销量 × ASP驱动。", "mistakes": "直接使用最高建议零售价，忽略优惠券和低价SKU。", "tip": "ASP上升不一定意味着涨价，也可能来自高价产品占比提升。", "keywords": ["ASP", "average selling price", "客单售价"]}, {"id": "marketplace-discount", "term": "Marketplace Discount", "zh": "平台渠道折扣率", "category": "03 消费品与电商", "unit": "%", "applies": ["消费品", "混合模式"], "definition": "电商平台实际售价相对DTC标准售价的平均折扣比例。", "why": "平台促销、满减和价格竞争会让平台售价低于官网或私域售价。", "how": "根据平台日常价、大促价和销量占比计算平均折扣。", "example": "DTC售价299元，平台平均便宜5%，平台ASP约284.05元。", "impact": "平台ASP = DTC ASP ×（1 − 平台折扣率）。", "mistakes": "把平台佣金和售价折扣混为一项。", "tip": "折扣影响收入，佣金影响成本，两者必须分开。", "keywords": ["discount", "平台折扣", "电商"]}, {"id": "wholesale-discount", "term": "Wholesale Discount", "zh": "批发渠道折扣率", "category": "03 消费品与电商", "unit": "%", "applies": ["消费品", "混合模式"], "definition": "批发商、经销商或企业采购客户相对零售价获得的价格折扣。", "why": "经销商需要保留自己的利润空间，因此批发价格通常明显低于零售价。", "how": "根据渠道层级、采购量、返利和售后责任综合确定。", "example": "零售价299元，批发折扣35%，批发价约194.35元。", "impact": "批发ASP = DTC ASP ×（1 − 批发折扣率）。", "mistakes": "只看出货量，不检查批发价是否还能覆盖制造和物流成本。", "tip": "批发渠道CAC可能较低，但单件毛利通常也较低。", "keywords": ["wholesale", "批发折扣", "经销"]}, {"id": "unit-manufacturing-cost", "term": "Unit Manufacturing Cost", "zh": "单位制造成本", "category": "03 消费品与电商", "unit": "金额/件", "applies": ["消费品", "混合模式"], "definition": "生产一件可销售产品所需的直接制造成本。", "why": "决定产品基础毛利，是定价、采购和供应链优化的核心数据。", "how": "包含原材料、加工、组装和工厂直接报价；不要把营销、办公室和公司管理工资放进来。", "example": "工厂报价80元，核心零件10元，单位制造成本共90元。", "impact": "制造成本 = 销售件数 × 单位制造成本。", "mistakes": "用小批量样机成本直接代表未来量产成本，或反过来过早使用理想量产价。", "tip": "最好分别记录样机、小批量和量产三个阶段成本。", "keywords": ["COGS", "BOM", "制造成本", "unit cost"]}, {"id": "packaging-cost", "term": "Packaging Cost", "zh": "单位包装成本", "category": "03 消费品与电商", "unit": "金额/件", "applies": ["消费品", "混合模式"], "definition": "每件商品对应的内包装、外包装、说明书、标签和防护材料成本。", "why": "精美包装会提升品牌价值，但也会直接降低每单贡献利润。", "how": "按一件商品实际使用的全部包装材料和包装加工费填写。", "example": "彩盒8元、说明书1元、快递防护3元，单位包装成本12元。", "impact": "包装成本 = 销售件数 × 单位包装成本。", "mistakes": "只计算彩盒，漏掉快递箱、填充物和贴标费用。", "tip": "礼盒型消费品的包装成本可能占售价的10%以上。", "keywords": ["packaging", "包装", "彩盒"]}, {"id": "fulfillment-cost", "term": "Fulfillment Cost", "zh": "单位履约成本", "category": "03 消费品与电商", "unit": "金额/件", "applies": ["消费品", "混合模式"], "definition": "商品从仓库完成拣货、打包并送达客户所产生的单位成本。", "why": "即使制造毛利很高，仓储、配送和逆向物流也可能吞掉大量利润。", "how": "包含仓储操作费、拣配费、快递费和必要的履约服务费。", "example": "仓储拣配4元，平均快递11元，单位履约成本15元。", "impact": "履约成本 = 销售件数 × 单位履约成本。", "mistakes": "只计算快递费，不计算仓库操作费。", "tip": "偏远地区、超重产品和退货会显著抬高真实履约成本。", "keywords": ["fulfillment", "物流成本", "仓储配送"]}, {"id": "marketplace-commission", "term": "Marketplace Commission", "zh": "平台渠道佣金率", "category": "03 消费品与电商", "unit": "%", "applies": ["消费品", "混合模式"], "definition": "电商平台根据成交金额向商家收取的技术服务费、扣点或佣金比例。", "why": "平台收入不等于商家到手收入，佣金会直接降低渠道贡献毛利。", "how": "根据平台类目费率、活动费率和实际结算单填写。", "example": "平台成交额10万元，佣金率8%，平台佣金成本8,000元。", "impact": "平台佣金 = 平台渠道销售额 × 佣金率。", "mistakes": "漏掉平台年费、活动服务费或达人分佣。", "tip": "平台佣金与支付手续费、广告投放费用通常是不同项目。", "keywords": ["commission", "平台扣点", "天猫", "抖音"]}, {"id": "payment-processing-fee", "term": "Payment Processing Fee", "zh": "支付手续费率", "category": "03 消费品与电商", "unit": "%", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "银行卡、微信、支付宝或支付网关按交易金额收取的手续费比例。", "why": "每笔交易金额看似很小，但在高交易规模下会形成稳定成本。", "how": "根据支付服务商合同和不同支付方式占比计算加权平均。", "example": "净交易收入10万元，手续费率1%，支付费用约1,000元。", "impact": "支付手续费 = 相关交易收入 × 手续费率。", "mistakes": "认为平台佣金已经包含所有支付费用。", "tip": "退款交易有时也不会完全退还支付手续费。", "keywords": ["payment fee", "支付通道", "手续费"]}, {"id": "product-refund-rate", "term": "Product Refund Rate", "zh": "产品退款退货率", "category": "03 消费品与电商", "unit": "%", "applies": ["消费品", "混合模式"], "definition": "已下单或已销售商品中最终退款、退货或取消的比例。", "why": "会减少净收入，并增加逆向物流、商品损耗和客服压力。", "how": "使用同品类、同渠道和同价格带数据估算；服装通常高于标准化硬件。", "example": "销售总额20万元，退款率5%，净销售收入约19万元。", "impact": "净产品收入 = 产品销售总额 ×（1 − 退款率）。", "mistakes": "只减少收入，却不考虑退回商品可能无法再次销售。", "tip": "退款率应按渠道拆分，大促和直播渠道可能明显更高。", "keywords": ["refund", "return rate", "退货率"]}, {"id": "initial-monthly-orders", "term": "Initial Monthly Orders", "zh": "首月订单量", "category": "03 消费品与电商", "unit": "单/月", "applies": ["消费品", "混合模式"], "definition": "模型第一个月预计产生的总订单数量。", "why": "它是消费品销量预测的起点，后续订单通常在此基础上增长。", "how": "根据预售、流量、渠道资源、历史订单或销售漏斗推导，而不是只写目标数字。", "example": "官网预计访问20,000人，转化率2%，再加100单线下订单，首月约500单。", "impact": "第N月订单 = 首月订单 ×（1 + 月增长率）^(N−1)。", "mistakes": "把全年销量目标直接填成首月订单。", "tip": "最好分别用“流量×转化率”和“渠道×单渠道销量”进行交叉验证。", "keywords": ["orders", "订单量", "首月"]}, {"id": "monthly-order-growth", "term": "Monthly Order Growth", "zh": "订单月增长率", "category": "03 消费品与电商", "unit": "%/月", "applies": ["消费品", "混合模式"], "definition": "订单数量相对上个月增长的平均比例。", "why": "它会产生复利效应，对三年收入预测非常敏感。", "how": "根据营销预算、渠道扩张、产能和同类品牌早期增长数据填写，并逐步降低更合理。", "example": "首月500单、月增长8%，第二月540单，第三月约583单。", "impact": "订单数按月复利增长。", "mistakes": "把8%误写成8，导致模型增长800%。", "tip": "持续36个月保持两位数月增长通常非常激进，应做敏感性分析。", "keywords": ["growth", "订单增长", "MoM"]}, {"id": "repeat-order-share", "term": "Repeat Order Share", "zh": "复购订单占比", "category": "03 消费品与电商", "unit": "%", "applies": ["消费品", "混合模式"], "definition": "当月订单中由已经购买过的客户再次产生的订单比例。", "why": "复购能够降低新增获客依赖，提高客户生命周期价值。", "how": "根据产品消耗周期、历史客户行为或同品类基准填写。", "example": "当月1,000单中200单来自老客户，复购订单占比20%。", "impact": "新增客户订单 = 总订单 ×（1 − 复购占比）。", "mistakes": "把“复购率”和“复购订单占比”完全等同。", "tip": "复购率通常按客户计算，复购订单占比按订单计算，口径不同。", "keywords": ["repeat purchase", "复购", "retention"]}, {"id": "units-per-order", "term": "Units per Order", "zh": "平均每单件数", "category": "03 消费品与电商", "unit": "件/单", "applies": ["消费品", "混合模式"], "definition": "每笔订单平均包含多少件商品。", "why": "决定订单数如何转换为实际销量，也影响包装和履约成本。", "how": "用总销售件数除以总订单数，或根据套餐和加购率估算。", "example": "500个订单共售出550件商品，平均每单1.1件。", "impact": "销售件数 = 订单数 × 平均每单件数。", "mistakes": "把客单价和每单件数混为一个概念。", "tip": "提升组合装和关联销售可以增加每单件数，但也可能需要折扣。", "keywords": ["UPT", "units per transaction", "连带率"]}, {"id": "inventory-cover", "term": "Inventory Cover", "zh": "库存覆盖月数", "category": "03 消费品与电商", "unit": "月", "applies": ["消费品", "混合模式"], "definition": "当前或目标库存能够支持未来多少个月销售的指标。", "why": "库存太少会断货，太多会占用现金并增加过时风险。", "how": "结合采购提前期、销量波动和安全库存要求设置。常见范围为1—3个月。", "example": "预计每月销售1,000件，目标覆盖2个月，则目标期末库存约2,000件。", "impact": "目标库存 = 预计月销量 × 库存覆盖月数。", "mistakes": "为了避免断货，把覆盖月数设得过高而忽略现金占用。", "tip": "高不确定性新品应更重视小批量快速补货，而不是一次性囤货。", "keywords": ["inventory cover", "库存周转", "安全库存"]}, {"id": "opening-inventory-units", "term": "Opening Inventory Units", "zh": "期初库存数量", "category": "03 消费品与电商", "unit": "件", "applies": ["消费品", "混合模式"], "definition": "模型开始时仓库中可用于销售的商品数量。", "why": "期初库存会影响第一个月是否需要立即采购以及期初资产价值。", "how": "只填写合格、可售且公司拥有的库存，不包括样机、报废品或供应商尚未交付的货物。", "example": "仓库有1,200件，其中200件为展示样机，则可售期初库存为1,000件。", "impact": "期末库存 = 期初库存 + 本期采购 − 本期销售。", "mistakes": "把原材料和成品混在一个数量中。", "tip": "财务库存通常还应乘以成本，形成资产负债表中的存货金额。", "keywords": ["opening inventory", "期初库存", "stock"]}, {"id": "purchase-moq", "term": "Purchase MOQ", "zh": "最低采购批量", "category": "03 消费品与电商", "unit": "件/批", "applies": ["消费品", "混合模式"], "definition": "供应商每次接受订单的最低生产或采购数量，MOQ即Minimum Order Quantity。", "why": "即使模型只需要采购100件，工厂要求500件时，公司仍需支付500件的现金。", "how": "按真实供应商报价填写，并考虑不同SKU可能拥有不同MOQ。", "example": "预测缺货200件，但MOQ为500件，实际采购会按500件计算。", "impact": "实际采购量通常向上取整为MOQ的整数倍。", "mistakes": "填写理想采购量而不是供应商实际最低要求。", "tip": "MOQ越高，库存风险越大；可通过提高单价、小批量试产或共享材料降低。", "keywords": ["MOQ", "minimum order quantity", "起订量"]}, {"id": "inventory-wastage", "term": "Inventory Wastage", "zh": "库存损耗率", "category": "03 消费品与电商", "unit": "%", "applies": ["消费品", "混合模式"], "definition": "库存因破损、过期、质量问题、丢失或无法二次销售而损失的比例。", "why": "损耗会增加真实销售成本，也会让账面库存高于可售库存。", "how": "根据产品属性、仓储条件和退货处理经验填写。", "example": "制造成本10万元，损耗率1%，库存损耗成本约1,000元。", "impact": "库存损耗成本 ≈ 制造成本 × 损耗率。", "mistakes": "默认损耗为0，尤其忽略食品、美妆和易碎品风险。", "tip": "新品第一批量产的质量损耗往往高于成熟阶段。", "keywords": ["shrinkage", "wastage", "损耗"]}, {"id": "dtc-channel-share", "term": "DTC Channel Share", "zh": "DTC渠道销量占比", "category": "03 消费品与电商", "unit": "%", "applies": ["消费品", "混合模式"], "definition": "通过品牌官网、私域、小程序或自营门店直接销售给消费者的销量占比。", "why": "DTC通常拥有更高毛利和用户数据，但需要自己承担获客与履约。", "how": "用DTC销量除以总销量；与平台和批发占比合计应为100%。", "example": "总销量1,000件，DTC销售450件，占比45%。", "impact": "DTC销量 = 总销量 × DTC渠道占比。", "mistakes": "三个渠道占比合计超过或低于100%。", "tip": "DTC的价值不仅是毛利，也包括直接掌握客户关系和复购数据。", "keywords": ["DTC", "direct to consumer", "私域"]}, {"id": "marketplace-channel-share", "term": "Marketplace Channel Share", "zh": "平台渠道销量占比", "category": "03 消费品与电商", "unit": "%", "applies": ["消费品", "混合模式"], "definition": "通过淘宝、天猫、京东、抖音等第三方平台销售的销量占比。", "why": "平台能带来流量，但会产生佣金、投放和价格竞争。", "how": "根据渠道计划或历史销量结构填写，并与其他渠道合计为100%。", "example": "总销量1,000件，平台销售400件，占比40%。", "impact": "平台销量 = 总销量 × 平台渠道占比。", "mistakes": "只看平台GMV，不扣除平台相关成本。", "tip": "平台占比上升可能提高规模，却不一定提高利润。", "keywords": ["marketplace share", "平台渠道", "电商占比"]}, {"id": "wholesale-channel-share", "term": "Wholesale Channel Share", "zh": "批发渠道销量占比", "category": "03 消费品与电商", "unit": "%", "applies": ["消费品", "混合模式"], "definition": "通过经销商、零售门店、企业采购或批发客户销售的销量占比。", "why": "批发可以快速放量和降低直接获客成本，但价格通常更低、回款更慢。", "how": "根据已签渠道、目标门店数和单渠道销量估算。", "example": "总销量1,000件，批发150件，占比15%。", "impact": "批发销量 = 总销量 × 批发渠道占比。", "mistakes": "只计算出货，不考虑退货权、返利和账期。", "tip": "批发收入增长可能同时推高应收账款。", "keywords": ["wholesale share", "经销渠道", "B2B"]}, {"id": "initial-monthly-new-users", "term": "Initial Monthly New Users", "zh": "首月新增用户数", "category": "04 App与平台", "unit": "人/月", "applies": ["订阅App", "平台App", "混合模式"], "definition": "模型第一个月新注册或首次进入产品的用户数量。", "why": "它是用户增长、MAU、付费用户和平台交易规模的起点。", "how": "根据投放预算、自然流量、校园推广、合作渠道和转化漏斗推导。", "example": "广告带来2,000名注册，自然和推荐带来1,000名，首月新增用户3,000名。", "impact": "后续月份通常以该数值为基础按月增长。", "mistakes": "把下载量直接当成注册用户，忽略安装后未注册的人。", "tip": "不同来源的用户质量不同，最好分渠道跟踪留存和付费。", "keywords": ["new users", "新增用户", "registration"]}, {"id": "monthly-new-user-growth", "term": "Monthly New User Growth", "zh": "新增用户月增长率", "category": "04 App与平台", "unit": "%/月", "applies": ["订阅App", "平台App", "混合模式"], "definition": "每月新增注册用户相对上月的增长比例。", "why": "用户增长率会影响活跃规模、订阅收入、服务器成本和营销效率。", "how": "基于渠道扩张和预算填写，长期模型中应避免永远保持高增长。", "example": "首月3,000名新增用户，月增长10%，第二月3,300名。", "impact": "新增用户按月复利增长。", "mistakes": "把总用户增长率和新增用户增长率混为一项。", "tip": "新增用户增长很快但留存很低，MAU仍可能停滞。", "keywords": ["user growth", "新增增长", "MoM"]}, {"id": "activation-rate", "term": "Activation Rate", "zh": "用户激活率", "category": "04 App与平台", "unit": "%", "applies": ["订阅App", "平台App", "混合模式"], "definition": "完成关键首次行为的新注册用户占比。", "why": "注册不代表获得价值。激活率衡量用户是否真正进入产品核心体验。", "how": "先定义一个清晰激活动作，例如完成首次训练、创建首个项目或成功发布内容，再统计比例。", "example": "3,000名新用户中1,800人完成首次核心任务，激活率60%。", "impact": "新增激活用户 = 新增注册用户 × 激活率。", "mistakes": "把打开App一次就定义为激活。", "tip": "好的激活指标应与未来留存和付费显著相关。", "keywords": ["activation", "激活", "onboarding"]}, {"id": "monthly-active-retention", "term": "Monthly Active Retention", "zh": "月活跃用户留存率", "category": "04 App与平台", "unit": "%", "applies": ["订阅App", "平台App", "混合模式"], "definition": "上月活跃用户中，本月仍然活跃的比例。", "why": "留存决定用户池是否持续积累，也是App长期价值的核心。", "how": "使用真实Cohort数据最好；没有数据时参考同类产品并采用保守假设。", "example": "上月MAU为10,000，留存72%，本月有7,200名老用户继续活跃。", "impact": "本月MAU ≈ 上月MAU × 留存率 + 本月新增激活用户。", "mistakes": "把月留存率和次日留存率、7日留存率混用。", "tip": "增长可以用投放买到，长期留存通常更难伪装。", "keywords": ["retention", "MAU留存", "cohort"]}, {"id": "free-to-paid-conversion", "term": "Free-to-Paid Conversion", "zh": "免费转付费率", "category": "04 App与平台", "unit": "%", "applies": ["订阅App", "混合模式"], "definition": "免费或新激活用户中最终成为付费用户的比例。", "why": "决定用户规模能否转化为订阅收入，是订阅模型最关键的指标之一。", "how": "明确统计窗口，例如“激活后30天内付费”，并根据产品定价和免费功能范围填写。", "example": "1,800名新激活用户中72人付费，转化率4%。", "impact": "新增付费用户 = 新增激活用户 × 免费转付费率。", "mistakes": "把点击购买页的人当作已付费用户。", "tip": "提高转化率不能只靠限制免费功能，也要提升用户感知价值。", "keywords": ["conversion", "付费转化", "freemium"]}, {"id": "monthly-subscription-price", "term": "Monthly Subscription Price", "zh": "月度订阅价格", "category": "04 App与平台", "unit": "金额/月", "applies": ["订阅App", "混合模式"], "definition": "用户选择按月支付时，每月需要支付的订阅价格。", "why": "影响ARPPU、MRR和用户付费门槛。", "how": "根据用户价值、竞品价格、支付能力和功能层级填写，通常使用实际成交价。", "example": "会员月费49元，平均月付用户1,000人，则月付收入49,000元。", "impact": "月付收入 = 月付用户数 × 月度订阅价格。", "mistakes": "忽略优惠月、试用期和渠道抽成。", "tip": "月付价格通常高于年付折算月价，以鼓励用户年付。", "keywords": ["subscription price", "月费", "MRR"]}, {"id": "annual-plan-share", "term": "Annual Plan Share", "zh": "年付方案占比", "category": "04 App与平台", "unit": "%", "applies": ["订阅App", "混合模式"], "definition": "付费用户中选择年度订阅方案的比例。", "why": "年付能提前带来现金并降低短期流失，但收入通常需要分月确认。", "how": "根据定价结构、促销力度和历史购买选择填写。", "example": "1,000名付费用户中200名选择年付，年付占比20%。", "impact": "年付用户 = 平均付费用户 × 年付方案占比。", "mistakes": "把一次收到的全年现金全部计入当月收入。", "tip": "现金收款和会计收入确认是两件不同的事。", "keywords": ["annual plan", "年付", "billings"]}, {"id": "annual-subscription-price", "term": "Annual Subscription Price", "zh": "年度订阅价格", "category": "04 App与平台", "unit": "金额/年", "applies": ["订阅App", "混合模式"], "definition": "用户一次支付一整年服务的价格。", "why": "决定年度订阅现金收款与每月确认收入。", "how": "一般低于月费×12，折扣幅度需在现金流和用户价值之间平衡。", "example": "月费49元，年费399元，相当于约32%的年付折扣。", "impact": "每月确认的年付收入 ≈ 年费 ÷ 12 × 年付用户数。", "mistakes": "年费过低导致长期ARPPU下降，却没有带来足够留存改善。", "tip": "年付的核心价值之一是提前获得现金。", "keywords": ["annual subscription", "年费", "deferred revenue"]}, {"id": "monthly-paid-churn", "term": "Monthly Paid Churn", "zh": "付费用户月流失率", "category": "04 App与平台", "unit": "%/月", "applies": ["订阅App", "混合模式"], "definition": "每月停止续费、取消或失去付费状态的用户占期初付费用户比例。", "why": "流失率决定付费用户池和LTV能否持续增长。", "how": "用当月流失付费用户除以月初付费用户，避免用总注册用户作为分母。", "example": "月初1,000名付费用户，40人流失，月流失率4%。", "impact": "流失用户 = 期初付费用户 × 月流失率。", "mistakes": "把未登录用户都算作付费流失，或忽略退款和支付失败。", "tip": "4%的月流失看似不高，但一年累计留存只有约61%。", "keywords": ["churn", "付费流失", "subscription"]}, {"id": "app-store-commission", "term": "App Store Commission", "zh": "应用商店佣金率", "category": "04 App与平台", "unit": "%", "applies": ["订阅App", "混合模式"], "definition": "App Store、Google Play或其他分发支付渠道从订阅和应用内购中收取的比例。", "why": "用户支付的金额并不会全部成为公司收入，平台抽成直接影响App毛利。", "how": "根据实际适用政策、收入规模和支付路径填写。", "example": "订阅确认收入10万元，平台佣金15%，佣金成本1.5万元。", "impact": "应用商店佣金 = 相关订阅收入 × 佣金率。", "mistakes": "默认所有用户都通过网页支付，忽略应用商店规则。", "tip": "不同平台、地区和订阅年份可能适用不同费率。", "keywords": ["app store fee", "Apple commission", "应用商店"]}, {"id": "advertising-arpu", "term": "Advertising ARPU", "zh": "广告每活跃用户收入", "category": "04 App与平台", "unit": "金额/MAU/月", "applies": ["订阅App", "平台App", "混合模式"], "definition": "每个活跃用户平均每月贡献的广告收入。", "why": "用于把MAU转化为广告收入，比只填写总广告收入更能反映业务驱动逻辑。", "how": "用当月广告收入除以MAU；可进一步由广告展示次数和eCPM推导。", "example": "广告收入15,000元，MAU为10,000，广告ARPU为1.5元。", "impact": "广告收入 = MAU × 广告ARPU。", "mistakes": "用总注册用户作为分母，夸大广告变现能力。", "tip": "ARPU受地区、广告形式、用户时长和填充率影响。", "keywords": ["ad ARPU", "广告收入", "eCPM"]}, {"id": "transactions-per-mau", "term": "Transactions per MAU", "zh": "每MAU月交易次数", "category": "04 App与平台", "unit": "次/MAU/月", "applies": ["平台App", "混合模式"], "definition": "每名月活跃用户平均每月完成的交易次数。", "why": "将用户活跃规模转换为平台订单和GMV。", "how": "使用交易笔数除以MAU；没有历史数据时可通过购买用户比例×购买频次推导。", "example": "MAU为10,000，当月1,500笔交易，则每MAU交易0.15次。", "impact": "平台交易笔数 = MAU × 每MAU交易次数。", "mistakes": "只统计下单，不剔除取消和失败交易。", "tip": "频次低不一定是坏事，高客单价低频平台也可能成立。", "keywords": ["transaction frequency", "交易频次", "marketplace"]}, {"id": "gmv-per-transaction", "term": "GMV per Transaction", "zh": "单笔交易GMV", "category": "04 App与平台", "unit": "金额/笔", "applies": ["平台App", "混合模式"], "definition": "平台每笔成功交易的平均商品交易总额。", "why": "与交易频次共同决定GMV，是平台佣金收入的基础。", "how": "用成功交易GMV除以成功交易笔数，通常不等于平台自身收入。", "example": "1,500笔交易产生18万元GMV，单笔GMV为120元。", "impact": "GMV = 交易笔数 × 单笔交易GMV。", "mistakes": "把GMV直接当成平台收入。", "tip": "平台只赚抽佣时，GMV很大也可能收入和利润很小。", "keywords": ["GMV", "客单价", "交易额"]}, {"id": "marketplace-take-rate", "term": "Marketplace Take Rate", "zh": "平台抽佣率", "category": "04 App与平台", "unit": "%", "applies": ["平台App", "混合模式"], "definition": "平台从GMV中实际获得的收入比例。", "why": "决定平台交易规模能够转化为多少收入。", "how": "综合商家佣金、服务费、支付补贴和返利后计算净抽佣率。", "example": "GMV为100万元，抽佣率10%，平台佣金收入10万元。", "impact": "平台佣金收入 = GMV × 抽佣率。", "mistakes": "只看名义佣金，不扣除返利和补贴。", "tip": "Take Rate提升可能增加收入，但也可能降低商家供给和交易量。", "keywords": ["take rate", "抽成", "commission revenue"]}, {"id": "cloud-cost-per-mau", "term": "Cloud Cost per MAU", "zh": "每MAU云服务成本", "category": "04 App与平台", "unit": "金额/MAU/月", "applies": ["订阅App", "平台App", "混合模式"], "definition": "每名月活跃用户平均消耗的服务器、数据库、存储、CDN等基础设施成本。", "why": "用户增长会同步推高基础设施支出，不能把云成本永远当固定费用。", "how": "用月度云账单中与使用量相关部分除以MAU。", "example": "云服务支出12,000元，MAU为10,000，每MAU成本1.2元。", "impact": "云成本 = MAU × 每MAU云服务成本。", "mistakes": "把一次性开发服务器和按量云费用混在一起。", "tip": "通过缓存、模型路由和存储策略可显著改善单位用户成本。", "keywords": ["cloud cost", "server", "云成本"]}, {"id": "ai-usage-share", "term": "AI Usage Share", "zh": "AI功能使用用户占比", "category": "04 App与平台", "unit": "%", "applies": ["订阅App", "平台App", "混合模式"], "definition": "MAU中实际使用AI功能的用户比例。", "why": "AI功能通常比普通功能成本高，需要单独估算调用成本。", "how": "通过埋点统计至少调用一次AI功能的月活跃用户占比。", "example": "MAU为10,000，其中2,500人使用AI功能，占比25%。", "impact": "AI用户数 = MAU × AI使用占比。", "mistakes": "假设所有用户每天都高频使用AI，导致成本严重高估；或完全忽略AI成本。", "tip": "AI使用占比与人均调用次数应分开理解。", "keywords": ["AI usage", "AI用户", "模型调用"]}, {"id": "ai-cost-per-ai-user", "term": "AI Cost per AI User", "zh": "每AI用户调用成本", "category": "04 App与平台", "unit": "金额/AI用户/月", "applies": ["订阅App", "平台App", "混合模式"], "definition": "每名使用AI功能的用户每月平均产生的模型API、推理或GPU成本。", "why": "决定AI产品能否维持健康毛利。", "how": "根据模型单价、Token量、图片/音频次数和缓存命中率测算。", "example": "2,500名AI用户产生7,500元调用费，每AI用户成本3元。", "impact": "AI成本 = MAU × AI使用占比 × 每AI用户成本。", "mistakes": "只用单次调用价格，却忽略用户每月调用次数。", "tip": "优秀AI产品不仅优化模型效果，也会设计成本路由和使用额度。", "keywords": ["token cost", "inference cost", "AI成本"]}, {"id": "support-cost-per-mau", "term": "Support Cost per MAU", "zh": "每MAU客服内容成本", "category": "04 App与平台", "unit": "金额/MAU/月", "applies": ["订阅App", "平台App", "混合模式"], "definition": "每名活跃用户分摊的客服、内容审核、版权或运营服务变动成本。", "why": "用户规模扩大时，客服和内容工作量通常也会上升。", "how": "将与用户量相关的客服外包、审核和内容费用除以MAU。", "example": "相关月度成本5,000元，MAU为10,000，每MAU成本0.5元。", "impact": "支持成本 = MAU × 每MAU支持成本。", "mistakes": "把全部运营团队工资都按MAU计算，导致重复计入。", "tip": "固定团队工资和随用户量变化的外包成本应分开。", "keywords": ["support cost", "客服成本", "content cost"]}, {"id": "performance-marketing-percent-revenue", "term": "Performance Marketing % Revenue", "zh": "效果营销费用占收入比例", "category": "05 市场营销", "unit": "%收入", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "可直接追踪转化的广告投放费用占收入的比例。", "why": "反映增长对付费流量的依赖程度，并影响贡献利润和现金消耗。", "how": "使用效果广告、达人佣金、搜索投放等费用除以收入；早期也可按计划预算反推。", "example": "月收入100万元，效果营销占15%，对应投放15万元。", "impact": "效果营销费用 = 收入 × 该比例。", "mistakes": "收入增长时保持投放比例不变，却没有检查CAC是否变化。", "tip": "比例法便于预测，但实际管理应同时关注CAC、ROAS和回收周期。", "keywords": ["performance marketing", "投放", "营销占比"]}, {"id": "monthly-brand-marketing", "term": "Monthly Brand Marketing", "zh": "月度品牌营销费用", "category": "05 市场营销", "unit": "金额/月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "每月用于品牌内容、公关、视觉、活动和长期认知建设的固定预算。", "why": "品牌投入不一定能立即追踪到订单，但会影响长期信任、自然流量和定价能力。", "how": "根据内容制作、PR、线下活动和品牌合作计划逐项估算。", "example": "每月视频内容2万元、PR 1万元、活动2万元，品牌营销共5万元。", "impact": "作为固定营销费用，与按收入变化的效果营销共同形成总营销支出。", "mistakes": "把所有广告都称为品牌投入，从而无法衡量效果投放。", "tip": "品牌营销需要明确阶段目标，例如认知、搜索量或自然流量，而非只看当月收入。", "keywords": ["brand marketing", "品牌预算", "PR"]}, {"id": "role", "term": "Role", "zh": "岗位", "category": "06 人员与组织", "unit": "文本", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "团队计划招聘或已经在岗的职位名称。", "why": "岗位决定人才结构、能力缺口和人员成本。", "how": "使用清晰、可比较的岗位名称，并避免把多名不同成本员工混在一个岗位中。", "example": "Software Engineer / 软件工程师。", "impact": "每个岗位会结合入职月份、FTE和月度综合成本计算薪酬。", "mistakes": "用“技术人员”一个词覆盖工程、算法、测试等不同岗位。", "tip": "岗位表不仅是成本表，也能检验团队是否具备实现计划所需能力。", "keywords": ["job role", "岗位", "headcount"]}, {"id": "department", "term": "Department", "zh": "部门", "category": "06 人员与组织", "unit": "选项", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "岗位或费用所属的职能部门，例如R&D、Sales & Marketing、G&A。", "why": "部门分类决定利润表中费用展示位置，也方便分析公司资源投入结构。", "how": "研发与产品通常归R&D，销售与增长归S&M，财务行政和管理归G&A。", "example": "软件工程师归R&D，商务拓展归S&M，财务行政归G&A。", "impact": "会影响研发、销售营销和综合管理费用汇总。", "mistakes": "把所有人员都归入G&A，使研发投入被低估。", "tip": "部门分类应稳定，便于预算与实际支出对比。", "keywords": ["department", "R&D", "S&M", "G&A"]}, {"id": "applicability", "term": "Applicability", "zh": "适用模块", "category": "06 人员与组织", "unit": "选项", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "该岗位或费用适用于全部公司，还是只适用于产品、App等特定业务模块。", "why": "公司类型切换后，不适用的人员和费用可以自动归零。", "how": "All表示所有类型；Product表示消费品模块；App表示App相关模式。", "example": "硬件供应链工程师选择Product；软件工程师选择App。", "impact": "决定该行是否在当前公司类型下参与计算。", "mistakes": "所有项目都选All，导致纯App公司仍承担模具和供应链人员成本。", "tip": "适用模块是让一套模型服务多种公司类型的关键。", "keywords": ["applicability", "适用范围", "module"]}, {"id": "start-month", "term": "Start Month", "zh": "入职或费用起始月份", "category": "06 人员与组织", "unit": "第几个月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "岗位开始产生薪酬，或费用开始发生的月份序号。", "why": "招聘节奏会显著影响现金消耗，不能假设所有岗位第一天全部到位。", "how": "根据业务里程碑、招聘周期和团队现状填写。", "example": "Start Month填7，表示从模型第7个月开始计入该岗位或费用。", "impact": "在起始月份之前，该行成本为0。", "mistakes": "按理想入职日期填写，忽略招聘和到岗周期。", "tip": "把关键岗位与明确里程碑绑定，例如产品上线前3个月招聘测试工程师。", "keywords": ["start month", "招聘月份", "起始月份"]}, {"id": "fte", "term": "FTE", "zh": "全职当量", "category": "06 人员与组织", "unit": "人", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "Full-Time Equivalent，全职工作量的标准化人数。", "why": "可表示多人、兼职或部分工时，使人员成本计算更准确。", "how": "1名全职员工为1.0 FTE；两名各半职员工合计1.0 FTE。", "example": "1名全职工程师加1名半职工程师，共1.5 FTE。", "impact": "岗位薪酬 = FTE × 月度综合成本。", "mistakes": "把人员数量和FTE完全等同，忽略兼职与顾问。", "tip": "FTE描述的是工作量，不一定等于自然人数。", "keywords": ["full time equivalent", "全职当量", "人数"]}, {"id": "loaded-monthly-cost", "term": "Loaded Monthly Cost", "zh": "月度综合人力成本", "category": "06 人员与组织", "unit": "金额/FTE/月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "公司每月为一名全职当量员工承担的完整成本。", "why": "实际用人成本不仅是税前工资，还包括社保、公积金、奖金、福利、招聘和设备。", "how": "以岗位基础工资为起点，加上雇主承担费用和合理福利。", "example": "基础工资25,000元，社保福利5,000元，月度综合成本30,000元。", "impact": "月度岗位成本 = FTE × 月度综合成本。", "mistakes": "只填写员工到手工资，低估真实人力成本。", "tip": "早期公司可用基础工资×1.2—1.4做快速估算，再用真实政策修正。", "keywords": ["loaded cost", "人力成本", "payroll"]}, {"id": "ceo---general-manager", "term": "CEO / General Manager", "zh": "首席执行官兼总经理", "category": "06 人员与组织", "unit": "岗位", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "负责战略、融资、关键招聘、资源分配和整体经营结果。", "why": "该岗位帮助团队把商业计划转化为可执行的组织能力。", "how": "根据公司阶段判断是否需要全职招聘、兼职配置或外包。", "example": "在人员计划表中设置岗位、入职月份、FTE和月度综合成本。", "impact": "会进入对应部门的薪酬费用。", "mistakes": "只写岗位名称，不明确职责和招聘时点。", "tip": "早期可由创始人兼任，但仍应在模型中体现合理人力成本。", "keywords": ["岗位说明", "team", "role"]}, {"id": "product-manager", "term": "Product Manager", "zh": "产品经理", "category": "06 人员与组织", "unit": "岗位", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "定义用户需求、功能优先级、产品路线图和跨团队协作。", "why": "该岗位帮助团队把商业计划转化为可执行的组织能力。", "how": "根据公司阶段判断是否需要全职招聘、兼职配置或外包。", "example": "在人员计划表中设置岗位、入职月份、FTE和月度综合成本。", "impact": "会进入对应部门的薪酬费用。", "mistakes": "只写岗位名称，不明确职责和招聘时点。", "tip": "没有专职产品经理时，可由创始人兼任，但需要明确谁承担这项职责。", "keywords": ["岗位说明", "team", "role"]}, {"id": "software-engineer", "term": "Software Engineer", "zh": "软件工程师", "category": "06 人员与组织", "unit": "岗位", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "负责前端、后端、移动端、数据或算法系统开发。", "why": "该岗位帮助团队把商业计划转化为可执行的组织能力。", "how": "根据公司阶段判断是否需要全职招聘、兼职配置或外包。", "example": "在人员计划表中设置岗位、入职月份、FTE和月度综合成本。", "impact": "会进入对应部门的薪酬费用。", "mistakes": "只写岗位名称，不明确职责和招聘时点。", "tip": "不同技术方向成本差异较大，成熟模型可进一步拆分。", "keywords": ["岗位说明", "team", "role"]}, {"id": "hardware---supply-chain-engineer", "term": "Hardware / Supply Chain Engineer", "zh": "硬件与供应链工程师", "category": "06 人员与组织", "unit": "岗位", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "负责结构、电子、测试、工厂协同、采购和量产。", "why": "该岗位帮助团队把商业计划转化为可执行的组织能力。", "how": "根据公司阶段判断是否需要全职招聘、兼职配置或外包。", "example": "在人员计划表中设置岗位、入职月份、FTE和月度综合成本。", "impact": "会进入对应部门的薪酬费用。", "mistakes": "只写岗位名称，不明确职责和招聘时点。", "tip": "实物产品从样机到量产阶段通常不可缺少。", "keywords": ["岗位说明", "team", "role"]}, {"id": "product---visual-designer", "term": "Product / Visual Designer", "zh": "产品与视觉设计师", "category": "06 人员与组织", "unit": "岗位", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "负责工业设计、UI/UX、品牌视觉和用户体验。", "why": "该岗位帮助团队把商业计划转化为可执行的组织能力。", "how": "根据公司阶段判断是否需要全职招聘、兼职配置或外包。", "example": "在人员计划表中设置岗位、入职月份、FTE和月度综合成本。", "impact": "会进入对应部门的薪酬费用。", "mistakes": "只写岗位名称，不明确职责和招聘时点。", "tip": "根据公司类型可偏工业设计或数字产品设计。", "keywords": ["岗位说明", "team", "role"]}, {"id": "growth-marketing", "term": "Growth Marketing", "zh": "增长营销", "category": "06 人员与组织", "unit": "岗位", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "负责投放、内容、用户增长、渠道实验和数据分析。", "why": "该岗位帮助团队把商业计划转化为可执行的组织能力。", "how": "根据公司阶段判断是否需要全职招聘、兼职配置或外包。", "example": "在人员计划表中设置岗位、入职月份、FTE和月度综合成本。", "impact": "会进入对应部门的薪酬费用。", "mistakes": "只写岗位名称，不明确职责和招聘时点。", "tip": "应与CAC、转化率和收入目标建立联系。", "keywords": ["岗位说明", "team", "role"]}, {"id": "sales---business-development", "term": "Sales / Business Development", "zh": "销售与商务拓展", "category": "06 人员与组织", "unit": "岗位", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "负责B2B销售、渠道合作、平台入驻和关键客户。", "why": "该岗位帮助团队把商业计划转化为可执行的组织能力。", "how": "根据公司阶段判断是否需要全职招聘、兼职配置或外包。", "example": "在人员计划表中设置岗位、入职月份、FTE和月度综合成本。", "impact": "会进入对应部门的薪酬费用。", "mistakes": "只写岗位名称，不明确职责和招聘时点。", "tip": "回款周期和销售佣金也应同步考虑。", "keywords": ["岗位说明", "team", "role"]}, {"id": "operations---customer-success", "term": "Operations / Customer Success", "zh": "运营与客户成功", "category": "06 人员与组织", "unit": "岗位", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "负责履约、用户运营、客服、续费和满意度。", "why": "该岗位帮助团队把商业计划转化为可执行的组织能力。", "how": "根据公司阶段判断是否需要全职招聘、兼职配置或外包。", "example": "在人员计划表中设置岗位、入职月份、FTE和月度综合成本。", "impact": "会进入对应部门的薪酬费用。", "mistakes": "只写岗位名称，不明确职责和招聘时点。", "tip": "订阅业务中客户成功常直接影响留存。", "keywords": ["岗位说明", "team", "role"]}, {"id": "finance---administration", "term": "Finance / Administration", "zh": "财务与行政", "category": "06 人员与组织", "unit": "岗位", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "负责预算、核算、税务、人事、合同与日常行政。", "why": "该岗位帮助团队把商业计划转化为可执行的组织能力。", "how": "根据公司阶段判断是否需要全职招聘、兼职配置或外包。", "example": "在人员计划表中设置岗位、入职月份、FTE和月度综合成本。", "impact": "会进入对应部门的薪酬费用。", "mistakes": "只写岗位名称，不明确职责和招聘时点。", "tip": "早期可外包部分职能，但不能假设完全没有成本。", "keywords": ["岗位说明", "team", "role"]}, {"id": "expense-item", "term": "Expense Item", "zh": "费用项目", "category": "07 运营费用", "unit": "文本", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "公司日常经营中需要持续支付的具体费用名称。", "why": "清晰拆分费用项目有助于预算控制和实际支出对比。", "how": "每类费用单独一行，避免使用“杂费”覆盖大量不同支出。", "example": "Office Rent & Utilities / 办公租金与水电。", "impact": "与起始月份、月度费用和年度增长率共同计算。", "mistakes": "把一次性设备采购放入运营费用，导致利润和现金口径混乱。", "tip": "能长期使用的设备通常属于CapEx，而不是当期Opex。", "keywords": ["expense item", "费用科目", "opex"]}, {"id": "monthly-cost", "term": "Monthly Cost", "zh": "月度费用", "category": "07 运营费用", "unit": "金额/月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "某项固定运营费用在开始发生后每月的基础金额。", "why": "它直接影响每月运营费用、EBITDA和现金消耗。", "how": "根据合同、供应商报价或预算明细填写，不确定时使用Base情景的合理估计。", "example": "办公室租金及水电每月25,000元。", "impact": "月度费用会在年度运营费用增长率作用下逐年上涨。", "mistakes": "把年度合同总价直接填入月度费用。", "tip": "年付合同应先换算月度费用，同时通过预付比例反映现金时间差。", "keywords": ["monthly cost", "固定费用", "预算"]}, {"id": "annual-inflation", "term": "Annual Inflation", "zh": "年度费用增长方式", "category": "07 运营费用", "unit": "选项/比例", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "该费用每年是否按照统一运营费用增长率上调。", "why": "不同费用会随着通胀、续约和团队扩张发生变化。", "how": "本模型填写Scenario表示引用统一的Annual Opex Inflation。", "example": "软件费用每月30,000元，年度增长4%，第二年约31,200元。", "impact": "会影响未来年份的固定费用。", "mistakes": "在此处重复填写一个新比例，与统一情景假设冲突。", "tip": "统一情景便于快速切换，成熟模型也可为每项费用单独设置增长率。", "keywords": ["annual inflation", "费用增长", "scenario"]}, {"id": "software-and-collaboration-tools", "term": "Software & Collaboration Tools", "zh": "软件与协作工具", "category": "07 运营费用", "unit": "金额/月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "开发工具、设计软件、项目管理、CRM、办公协作等订阅费用。", "why": "该项目是预设运营费用之一，帮助学生理解钱具体花在哪里。", "how": "根据真实合同、询价或团队计划填写月度金额和开始月份。", "example": "在固定运营费用表中单独设置“软件与协作工具”预算。", "impact": "进入对应部门的运营费用和现金流。", "mistakes": "完全不做报价，仅凭感觉填写。", "tip": "注意按账号数量、套餐和年付折扣估算。", "keywords": ["opex", "费用项目", "预算"]}, {"id": "office-rent-and-utilities", "term": "Office Rent & Utilities", "zh": "办公租金与水电", "category": "07 运营费用", "unit": "金额/月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "办公室、实验室或仓库的租金、水电和物业费用。", "why": "该项目是预设运营费用之一，帮助学生理解钱具体花在哪里。", "how": "根据真实合同、询价或团队计划填写月度金额和开始月份。", "example": "在固定运营费用表中单独设置“办公租金与水电”预算。", "impact": "进入对应部门的运营费用和现金流。", "mistakes": "完全不做报价，仅凭感觉填写。", "tip": "远程团队也可能有共享办公和场地使用成本。", "keywords": ["opex", "费用项目", "预算"]}, {"id": "legal,-audit-and-compliance", "term": "Legal, Audit & Compliance", "zh": "法务、审计与合规", "category": "07 运营费用", "unit": "金额/月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "合同、知识产权、审计、税务和行业合规费用。", "why": "该项目是预设运营费用之一，帮助学生理解钱具体花在哪里。", "how": "根据真实合同、询价或团队计划填写月度金额和开始月份。", "example": "在固定运营费用表中单独设置“法务、审计与合规”预算。", "impact": "进入对应部门的运营费用和现金流。", "mistakes": "完全不做报价，仅凭感觉填写。", "tip": "融资、医疗、金融和数据业务通常需要更高预算。", "keywords": ["opex", "费用项目", "预算"]}, {"id": "travel-and-events", "term": "Travel & Events", "zh": "差旅与活动", "category": "07 运营费用", "unit": "金额/月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "拜访客户、参展、路演、培训和团队差旅费用。", "why": "该项目是预设运营费用之一，帮助学生理解钱具体花在哪里。", "how": "根据真实合同、询价或团队计划填写月度金额和开始月份。", "example": "在固定运营费用表中单独设置“差旅与活动”预算。", "impact": "进入对应部门的运营费用和现金流。", "mistakes": "完全不做报价，仅凭感觉填写。", "tip": "应与销售、渠道和品牌计划相匹配。", "keywords": ["opex", "费用项目", "预算"]}, {"id": "office-and-administration", "term": "Office & Administration", "zh": "办公与行政", "category": "07 运营费用", "unit": "金额/月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "办公用品、招聘、快递、工商和日常行政支出。", "why": "该项目是预设运营费用之一，帮助学生理解钱具体花在哪里。", "how": "根据真实合同、询价或团队计划填写月度金额和开始月份。", "example": "在固定运营费用表中单独设置“办公与行政”预算。", "impact": "进入对应部门的运营费用和现金流。", "mistakes": "完全不做报价，仅凭感觉填写。", "tip": "不要用该项掩盖大量未分类费用。", "keywords": ["opex", "费用项目", "预算"]}, {"id": "insurance-and-security", "term": "Insurance & Security", "zh": "保险与安全", "category": "07 运营费用", "unit": "金额/月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "责任险、财产险、网络安全、数据安全和必要防护支出。", "why": "该项目是预设运营费用之一，帮助学生理解钱具体花在哪里。", "how": "根据真实合同、询价或团队计划填写月度金额和开始月份。", "example": "在固定运营费用表中单独设置“保险与安全”预算。", "impact": "进入对应部门的运营费用和现金流。", "mistakes": "完全不做报价，仅凭感觉填写。", "tip": "硬件、医疗和平台业务尤其应关注责任风险。", "keywords": ["opex", "费用项目", "预算"]}, {"id": "product-prototyping-and-qa", "term": "Product Prototyping & QA", "zh": "产品打样与质量测试", "category": "07 运营费用", "unit": "金额/月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "样机制作、可靠性测试、认证前测试和质量验证。", "why": "该项目是预设运营费用之一，帮助学生理解钱具体花在哪里。", "how": "根据真实合同、询价或团队计划填写月度金额和开始月份。", "example": "在固定运营费用表中单独设置“产品打样与质量测试”预算。", "impact": "进入对应部门的运营费用和现金流。", "mistakes": "完全不做报价，仅凭感觉填写。", "tip": "适用于实物产品，不等同于正式量产采购。", "keywords": ["opex", "费用项目", "预算"]}, {"id": "content-and-data-licensing", "term": "Content & Data Licensing", "zh": "内容与数据授权", "category": "07 运营费用", "unit": "金额/月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "版权内容、数据集、地图、第三方数据库和授权费用。", "why": "该项目是预设运营费用之一，帮助学生理解钱具体花在哪里。", "how": "根据真实合同、询价或团队计划填写月度金额和开始月份。", "example": "在固定运营费用表中单独设置“内容与数据授权”预算。", "impact": "进入对应部门的运营费用和现金流。", "mistakes": "完全不做报价，仅凭感觉填写。", "tip": "App内容和AI产品常见，需确认使用范围和续费条件。", "keywords": ["opex", "费用项目", "预算"]}, {"id": "capex-item", "term": "CapEx Item", "zh": "资本支出项目", "category": "08 资本支出", "unit": "文本", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "购买后可在多个会计期间持续使用的设备、模具或资产名称。", "why": "CapEx不会全部立即进入当期利润，而是通过折旧逐步计入费用。", "how": "对单价较高、使用期超过一年的设备单独列项。", "example": "Product Tooling / Molds / 产品工装与模具。", "impact": "影响投资现金流、固定资产和折旧。", "mistakes": "把普通月度软件订阅当作资本支出。", "tip": "判断重点是是否形成可长期使用或控制的资产。", "keywords": ["capital expenditure", "资本支出", "固定资产"]}, {"id": "purchase-month", "term": "Purchase Month", "zh": "采购月份", "category": "08 资本支出", "unit": "第几个月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "公司实际购买并支付该项资产的月份。", "why": "决定现金何时流出，以及折旧从何时开始。", "how": "根据研发、扩张和量产里程碑安排，而不是全部放在第一个月。", "example": "模具计划第2个月付款，则Purchase Month填2。", "impact": "该月份产生资本支出现金流。", "mistakes": "把签订合同时间当作全部付款时间，忽略分期付款。", "tip": "大型设备可进一步拆分定金、尾款和验收款。", "keywords": ["purchase month", "采购时点", "CapEx"]}, {"id": "amount", "term": "Amount", "zh": "资本支出金额", "category": "08 资本支出", "unit": "金额", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "购买该项长期资产所支付的总金额。", "why": "决定投资现金流和固定资产原值。", "how": "根据含税报价、安装调试和必要运输成本确定。", "example": "模具报价28万元，安装与测试2万元，总金额30万元。", "impact": "购买月份现金流出该金额，之后按使用年限折旧。", "mistakes": "只记录设备裸价，漏掉安装和调试费用。", "tip": "是否含税应在整个模型中保持统一口径。", "keywords": ["capex amount", "设备金额", "资产原值"]}, {"id": "useful-life-months", "term": "Useful Life (Months)", "zh": "使用年限（月）", "category": "08 资本支出", "unit": "月", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "预计该资产可以为公司持续提供经济价值的月份数量。", "why": "决定每月折旧金额，使用期越短，每月折旧越高。", "how": "参考设备寿命、技术淘汰速度和会计政策填写。", "example": "30万元模具预计使用36个月，使用年限填36。", "impact": "月折旧 ≈（资产金额 − 残值）÷ 使用年限。", "mistakes": "用资产保修期代替经济使用年限。", "tip": "快速迭代的服务器和电子设备可能在物理损坏前就技术淘汰。", "keywords": ["useful life", "折旧年限", "months"]}, {"id": "residual-value", "term": "Residual Value", "zh": "残值", "category": "08 资本支出", "unit": "金额", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "资产使用期结束时预计仍可出售、回收或继续使用的价值。", "why": "折旧通常只针对资产金额扣除残值后的部分。", "how": "无法可靠估计时，早期创业模型常保守填0。", "example": "设备原值10万元，预计最终可出售1万元，残值1万元。", "impact": "月折旧 =（原值 − 残值）÷ 使用年限。", "mistakes": "为了减少折旧而设置过高残值。", "tip": "定制模具通常残值较低，通用设备可能有二手价值。", "keywords": ["residual value", "salvage value", "残值"]}, {"id": "office-equipment", "term": "Office Equipment", "zh": "办公设备", "category": "08 资本支出", "unit": "金额", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "电脑、显示器、摄影设备和基础办公硬件。", "why": "作为预设资产项目，帮助模型反映一次性大额投入。", "how": "填写采购月份、金额、使用年限和残值。", "example": "公司计划在指定月份采购“办公设备”。", "impact": "影响投资活动现金流、固定资产和折旧。", "mistakes": "将其全部作为当月运营费用处理。", "tip": "区分一次性采购与每月软件订阅。", "keywords": ["CapEx", "固定资产", "设备"]}, {"id": "product-tooling---molds", "term": "Product Tooling / Molds", "zh": "产品工装与模具", "category": "08 资本支出", "unit": "金额", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "用于量产的模具、治具、夹具和专用工装。", "why": "作为预设资产项目，帮助模型反映一次性大额投入。", "how": "填写采购月份、金额、使用年限和残值。", "example": "公司计划在指定月份采购“产品工装与模具”。", "impact": "影响投资活动现金流、固定资产和折旧。", "mistakes": "将其全部作为当月运营费用处理。", "tip": "消费品硬件从样机到量产阶段常见。", "keywords": ["CapEx", "固定资产", "设备"]}, {"id": "testing---server-equipment", "term": "Testing / Server Equipment", "zh": "测试与服务器设备", "category": "08 资本支出", "unit": "金额", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "实验测试仪器、本地服务器和验证设备。", "why": "作为预设资产项目，帮助模型反映一次性大额投入。", "how": "填写采购月份、金额、使用年限和残值。", "example": "公司计划在指定月份采购“测试与服务器设备”。", "impact": "影响投资活动现金流、固定资产和折旧。", "mistakes": "将其全部作为当月运营费用处理。", "tip": "云服务器按量费用通常属于Opex，本地长期设备可属于CapEx。", "keywords": ["CapEx", "固定资产", "设备"]}, {"id": "expansion-equipment", "term": "Expansion Equipment", "zh": "扩张期设备", "category": "08 资本支出", "unit": "金额", "applies": ["消费品", "订阅App", "平台App", "混合模式"], "definition": "随着门店、工厂、实验室或团队扩张新增的长期设备。", "why": "作为预设资产项目，帮助模型反映一次性大额投入。", "how": "填写采购月份、金额、使用年限和残值。", "example": "公司计划在指定月份采购“扩张期设备”。", "impact": "影响投资活动现金流、固定资产和折旧。", "mistakes": "将其全部作为当月运营费用处理。", "tip": "应绑定扩张里程碑，避免提前过度采购。", "keywords": ["CapEx", "固定资产", "设备"]}];
+const categories = ["全部", "01 基础设置", "02 通用财务假设", "03 消费品与电商", "04 App与平台", "05 市场营销", "06 人员与组织", "07 运营费用", "08 资本支出"];
+const companies = ["全部公司","消费品","订阅App","平台App","混合模式"];
+
+let activeCategory = "全部";
+let activeCompany = "全部公司";
+let query = "";
+
+const categoryList = document.getElementById("categoryList");
+const companyFilters = document.getElementById("companyFilters");
+const termGrid = document.getElementById("termGrid");
+const resultCount = document.getElementById("resultCount");
+const emptyState = document.getElementById("emptyState");
+const indexGrid = document.getElementById("indexGrid");
+const searchInput = document.getElementById("searchInput");
+const modal = document.getElementById("modal");
+
+function countByCategory(cat) {
+  if (cat === "全部") return entries.length;
+  return entries.filter(e => e.category === cat).length;
+}
+
+function renderCategories() {
+  categoryList.innerHTML = categories.map(cat => `
+    <button class="category-btn ${activeCategory===cat?'active':''}" data-cat="${cat}">
+      <span>${cat}</span><span class="count">${countByCategory(cat)}</span>
+    </button>`).join("");
+  categoryList.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      activeCategory = btn.dataset.cat;
+      renderCategories();
+      render();
+    };
+  });
+}
+
+function renderCompanies() {
+  companyFilters.innerHTML = companies.map(c => `
+    <button class="chip ${activeCompany===c?'active':''}" data-company="${c}">${c}</button>
+  `).join("");
+  companyFilters.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      activeCompany = btn.dataset.company;
+      renderCompanies();
+      render();
+    };
+  });
+}
+
+function searchableText(e) {
+  return [
+    e.term,e.zh,e.category,e.unit,e.definition,e.why,e.how,e.example,
+    e.impact,e.mistakes,e.tip,...e.applies,...e.keywords
+  ].join(" ").toLowerCase();
+}
+
+function filteredEntries() {
+  return entries.filter(e => {
+    const categoryOK = activeCategory === "全部" || e.category === activeCategory;
+    const companyOK = activeCompany === "全部公司" || e.applies.includes(activeCompany);
+    const queryOK = !query || searchableText(e).includes(query.toLowerCase());
+    return categoryOK && companyOK && queryOK;
+  });
+}
+
+function highlight(text) {
+  if (!query) return text;
+  const safe = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return text.replace(new RegExp(`(${safe})`, "ig"), "<mark>$1</mark>");
+}
+
+function renderIndex(items) {
+  const letters = [...new Set(items.map(e => (e.term[0] || "#").toUpperCase()))].sort();
+  indexGrid.innerHTML = letters.length ? letters.map(l => `
+    <button class="index-link" data-letter="${l}">${l}</button>
+  `).join("") : "<span style='color:#98A2B3;font-size:12px'>暂无索引</span>";
+  indexGrid.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      const card = document.querySelector(`[data-first="${btn.dataset.letter}"]`);
+      if (card) card.scrollIntoView({behavior:"smooth",block:"center"});
+    };
+  });
+}
+
+function render() {
+  const items = filteredEntries();
+  document.getElementById("sectionTitle").textContent =
+    activeCategory === "全部" ? "全部术语" : activeCategory;
+  document.getElementById("sectionDescription").textContent =
+    query ? `正在搜索：“${query}”` : "点击任意卡片查看详细解释与案例。";
+  resultCount.textContent = `显示 ${items.length} / ${entries.length} 项`;
+  termGrid.innerHTML = items.map(e => `
+    <article class="term-card" data-id="${e.id}" data-first="${e.term[0].toUpperCase()}">
+      <div class="card-top">
+        <div>
+          <h3>${highlight(e.term)}</h3>
+          <div class="zh">${highlight(e.zh)}</div>
+        </div>
+        <span class="badge">${e.unit}</span>
+      </div>
+      <div class="definition">${highlight(e.definition)}</div>
+      <div class="tags">
+        <span class="tag">${e.category.replace(/^\d+\s/,"")}</span>
+        ${e.applies.slice(0,3).map(a => `<span class="tag">${a}</span>`).join("")}
+      </div>
+      <div class="card-link">查看完整解释 →</div>
+    </article>
+  `).join("");
+  emptyState.style.display = items.length ? "none" : "block";
+  termGrid.querySelectorAll(".term-card").forEach(card => {
+    card.onclick = () => openModal(entries.find(e => e.id === card.dataset.id));
+  });
+  renderIndex(items);
+}
+
+function section(title, content, cls="") {
+  if (!content) return "";
+  return `<section class="detail-section ${cls}"><h4>${title}</h4><p>${content}</p></section>`;
+}
+
+function openModal(e) {
+  document.getElementById("modalTerm").textContent = e.term;
+  document.getElementById("modalZh").textContent = e.zh;
+  const body = document.getElementById("modalBody");
+  body.innerHTML = `
+    <div class="meta-row">
+      <span class="meta">${e.category}</span>
+      <span class="meta">单位：${e.unit}</span>
+      ${e.applies.map(a => `<span class="meta">${a}</span>`).join("")}
+    </div>
+    ${section("这是什么？",e.definition)}
+    ${section("为什么重要？",e.why)}
+    ${section("应该怎么填写？",e.how)}
+    ${section("案例",e.example,"example")}
+    ${e.impact ? `<section class="detail-section"><h4>对模型的影响 / 常见公式</h4><div class="formula">${e.impact}</div></section>` : ""}
+    ${section("常见错误",e.mistakes,"warning")}
+    ${section("小知识点",e.tip,"tip")}
+    <div class="quick-actions">
+      <button class="action primary" onclick="copyTerm('${e.term.replace(/'/g,"\\'")}')">复制术语</button>
+      <button class="action" onclick="copyLink('${e.id}')">复制页面链接</button>
+    </div>
+  `;
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  history.replaceState(null,"","#"+e.id);
+}
+
+function closeModal() {
+  modal.classList.remove("open");
+  document.body.style.overflow = "";
+  history.replaceState(null,"",location.pathname+location.search);
+}
+
+function copyTerm(text) {
+  navigator.clipboard?.writeText(text);
+}
+
+function copyLink(id) {
+  const url = location.href.split("#")[0] + "#" + id;
+  navigator.clipboard?.writeText(url);
+}
+
+searchInput.addEventListener("input", e => {
+  query = e.target.value.trim();
+  render();
+});
+document.getElementById("clearSearch").onclick = () => {
+  searchInput.value = ""; query = ""; render(); searchInput.focus();
+};
+document.getElementById("closeModal").onclick = closeModal;
+modal.addEventListener("click", e => { if(e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape") closeModal();
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault(); searchInput.focus();
+  }
+});
+
+renderCategories();
+renderCompanies();
+render();
+
+if (location.hash) {
+  const id = location.hash.slice(1);
+  const item = entries.find(e => e.id === id);
+  if (item) openModal(item);
+}
+</script>
+</body>
+</html>
